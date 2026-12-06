@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The IDE · Plicea</title>
+    <link rel="stylesheet" href="../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../">Plicea</a>
+      <a href="../../docs/">Documentation</a>
+      <nav><a href="../../docs/getting-started/">Getting started</a><a href="../../docs/tools/">Tools</a><a href="../../docs/ide/" aria-current="page">The IDE</a><a href="../../docs/admin/">Administration</a></nav>
+    </header>
+    <main>
+      <h1>The IDE</h1>
+      <p class="tagline">One hierarchy, the view that fits the question</p>
+      <p>The IDE is laid out as a JetBrains IDE: menus and a title bar at the top, tool windows on the left, the right and the bottom, and the document area in the middle. Each tool window can be shown, hidden and moved to another side from the menu of its header.</p>
+      <h2>The Explorer</h2>
+      <p>Everything in a solution is one hierarchy. Its root is a git repository, and repositories from elsewhere can be linked in at any level, each following a branch or a tag. Every level can be seen in two ways, <strong>Logical Structure</strong> and <strong>File System</strong>, chosen from its context menu. The context menu adds, renames, moves and deletes items.</p>
+      <h2>The document area and the canvas</h2>
+      <p>An item opens in its tool. A level opens on the canvas, an infinite plane with a card for each of its items. Going into a card zooms in until the card is all there is, and what it holds grows out of it; going up plays the same backwards. A canvas can hold notes, written in Markdown, beside its cards.</p>
+      <h2>Properties and Toolbox</h2>
+      <p>The Properties show what is selected and change it. The Toolbox offers what can be added to what the document area shows, and nothing else: a double click adds an entry where it belongs, and dragging puts it where you let go.</p>
+      <h2>Git</h2>
+      <p>The Commit tool window lists what changed, in changelists, and commits what you tick. The Git tool window shows the log and the branches. Update, push, branches, the difference and history of a file, and resolving conflicts work as in a JetBrains IDE.</p>
+      <h2>Settings</h2>
+      <p><strong>File &gt; Settings…</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) holds the appearance, the keymap, collaboration and which tools are switched on. A setting can be made for yourself, for a workspace or for a project, and the most specific one counts.</p>
+    </main>
+    <footer>Plicea is an experiment of ADP, A Different Perspective. <a href="https://etalii.net/adp/about/">About ADP</a></footer>
+  </body>
+</html>

@@ -5,32 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Documentation · Plicea</title>
     <link rel="stylesheet" href="../common/css/tokens.css" />
-    <style>
-      body {
-        margin: 0;
-        background: var(--editor);
-        color: var(--fg);
-        font: 15px/1.6 var(--ui);
-      }
-      main {
-        max-width: 44rem;
-        margin: 0 auto;
-        padding: 3rem 16px;
-      }
-      a {
-        color: var(--link);
-      }
-      .tagline {
-        color: var(--muted);
-      }
-    </style>
+    <link rel="stylesheet" href="../docs/docs.css" />
   </head>
   <body>
+    <header class="top">
+      <a class="brand" href="../">Plicea</a>
+      <a href="../docs/">Documentation</a>
+      <nav><a href="../docs/getting-started/">Getting started</a><a href="../docs/tools/">Tools</a><a href="../docs/ide/">The IDE</a><a href="../docs/admin/">Administration</a></nav>
+    </header>
     <main>
       <h1>Plicea documentation</h1>
       <p class="tagline">Where every context unfolds</p>
-      <p>Plicea is a place to design and develop a whole solution as one hierarchy, with a tool that fits each part of it. The pages of this documentation are being written.</p>
+      <p>Plicea is a place to design and develop a whole solution, from a small application to a platform, as one hierarchy. Every part of it opens in a tool that fits it: a diagram, a designer or an editor. What you see on plicea.net is a showcase: it runs entirely in your browser, on an example solution, so you can try everything without an account.</p>
+      <div class="cards">
+        <a href="getting-started/">Getting started<span>Open the showcase, sign in and find your way around the example.</span></a>
+        <a href="tools/">Tools<span>The diagrams, designers and editors Plicea offers, by what they are for.</span></a>
+        <a href="ide/">The IDE<span>The Explorer, the levels, the document area, the Toolbox and the Settings.</span></a>
+        <a href="admin/">Administration<span>Users, their workspaces and their repositories, as an administrator sees them.</span></a>
+      </div>
       <p><a href="../">Back to the start page</a></p>
     </main>
+    <footer>Plicea is an experiment of ADP, A Different Perspective. <a href="https://etalii.net/adp/about/">About ADP</a></footer>
   </body>
 </html>
