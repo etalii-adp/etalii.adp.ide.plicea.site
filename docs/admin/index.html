@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administration · Plicea</title>
+    <link rel="stylesheet" href="../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../">Plicea</a>
+      <a href="../../docs/">Documentation</a>
+      <nav><a href="../../docs/getting-started/">Getting started</a><a href="../../docs/tools/">Tools</a><a href="../../docs/ide/">The IDE</a><a href="../../docs/admin/" aria-current="page">Administration</a></nav>
+    </header>
+    <main>
+      <h1>Administration</h1>
+      <p class="tagline">Users, workspaces and repositories at a glance</p>
+      <p>The <a href="../../admin/">administration portal</a> is where an administrator looks after the people who use Plicea. In the showcase it opens on an example with five users, without signing in. Everything works on that example and nothing is kept.</p>
+      <h2>What it shows</h2>
+      <p>The portal uses the same layout as the IDE, with the data of all users as its one project. The hierarchy reads from top to bottom:</p>
+      <table>
+        <thead><tr><th>Level</th><th>Shows</th></tr></thead>
+        <tbody>
+          <tr><td>Users</td><td>Every user, with their state, as a table</td></tr>
+          <tr><td>User</td><td>The account: name, email, state, when it was made, and its settings. Never a password or a token</td></tr>
+          <tr><td>Workspace</td><td>A named folder of the user's own, with the repositories in it; their sizes are calculated on request</td></tr>
+          <tr><td>Repository</td><td>Where it was cloned from, its branch and its git details, and its size</td></tr>
+        </tbody>
+      </table>
+      <h2>What an administrator can do</h2>
+      <p>From the menu of a user: <strong>New User…</strong>, <strong>Lock Out</strong> and <strong>Unlock</strong>, <strong>Set Password…</strong>, <strong>End Sign-ins</strong> and <strong>Delete…</strong>. A workspace and a repository can be deleted as well.</p>
+      <h2>On your own computer</h2>
+      <p>When Plicea runs on your own computer, the administration portal is where it is set up the first time: the administrator's name and password, the start code the program shows, and the folder in which the data of all users is kept. Until then the user portal stays closed.</p>
+    </main>
+    <footer>Plicea is an experiment of ADP, A Different Perspective. <a href="https://etalii.net/adp/about/">About ADP</a></footer>
+  </body>
+</html>
