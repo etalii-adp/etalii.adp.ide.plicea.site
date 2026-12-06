@@ -1,0 +1,9 @@
+# what the publish and build workflows check out and write
+plicea/
+site/
+node_modules/
+# agent-local settings (may hold machine-specific or private state)
+.claude/settings.local.json
+# what an operating system leaves in a folder
+.DS_Store
+Thumbs.db
