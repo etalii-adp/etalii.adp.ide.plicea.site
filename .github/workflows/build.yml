@@ -1,0 +1,56 @@
+# Checks every pull request into develop and every change to develop (etalii.adp spec 001-ci-and-badges; spec 103,
+# contracts/publish-workflow.md). On pull requests, the terminology job checks the ADP vocabulary against etalii.adp's
+# glossary (spec 002). The website job puts the site together as Publish does, from develop of etalii.adp.ide.plicea,
+# and checks its addresses and the links of the documentation, without publishing anything (FR-009).
+name: Build
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Flags a retired use of the ADP vocabulary (etalii.adp spec 002, FR-017). The runner and its list of retired
+  # patterns and allowances live in etalii.adp and are read from its develop branch, so every repository is checked
+  # against the same list.
+  terminology:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Check the vocabulary against the glossary
+        env:
+          SOURCE: https://raw.githubusercontent.com/etalii-adp/etalii.adp/develop
+        run: |
+          curl -fsSL "$SOURCE/.github/scripts/terminology-check.py" -o "$RUNNER_TEMP/terminology-check.py"
+          python "$RUNNER_TEMP/terminology-check.py" --name "${{ github.event.repository.name }}" --config "$SOURCE/docs/terminology-check.json"
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: etalii-adp/etalii.adp.ide.plicea
+          ref: develop
+          path: plicea
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Build Plicea's pages
+        working-directory: plicea
+        run: npm ci && npm run check
+      - name: Put the site together and check its addresses and links
+        run: node assemble.mjs

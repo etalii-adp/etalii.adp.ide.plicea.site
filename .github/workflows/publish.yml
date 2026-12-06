@@ -1,0 +1,83 @@
+# Publishes plicea.net (etalii.adp spec 103, contracts/publish-workflow.md): Plicea's pages, built from develop of
+# etalii.adp.ide.plicea, with this repository's documentation and not-found page, on GitHub Pages.
+# It runs on every change to develop here, by hand, and every 15 minutes; a run of the schedule publishes only when
+# Plicea's develop is at another commit than the published site says it was built from (FR-006). A step that fails
+# stops the run before anything is deployed, so the site stays as it was (FR-007).
+name: Publish
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - name: See whether Plicea changed since the last publication
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          plicea=$(git ls-remote https://github.com/etalii-adp/etalii.adp.ide.plicea.git refs/heads/develop | cut -f1)
+          echo "plicea=$plicea" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" != "schedule" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          site=$(gh api "repos/${{ github.repository }}/pages" --jq .html_url 2>/dev/null || true)
+          published=$( [ -n "$site" ] && curl -fsSL "${site%/}/version.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plicea", ""))' 2>/dev/null || true)
+          if [ -n "$published" ] && [ "$published" = "$plicea" ]; then
+            echo "The site is of Plicea $plicea already."
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.find.outputs.run != ''
+        uses: actions/checkout@v7
+      - if: steps.find.outputs.run != ''
+        uses: actions/checkout@v7
+        with:
+          repository: etalii-adp/etalii.adp.ide.plicea
+          ref: ${{ steps.find.outputs.plicea }}
+          path: plicea
+      - if: steps.find.outputs.run != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - if: steps.find.outputs.run != ''
+        name: Build Plicea's pages
+        working-directory: plicea
+        run: npm ci && npm run check
+      - if: steps.find.outputs.run != ''
+        name: Put the site together and check its addresses and links
+        run: node assemble.mjs
+      - if: steps.find.outputs.run != ''
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.run != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
