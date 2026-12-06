@@ -3,6 +3,8 @@
 # It runs on every change to develop here, by hand, and every 15 minutes; a run of the schedule publishes only when
 # Plicea's develop is at another commit than the published site says it was built from (FR-006). A step that fails
 # stops the run before anything is deployed, so the site stays as it was (FR-007).
+# GitHub takes the schedule from the workflow as it is on the default branch: a change of the default branch
+# leaves it unregistered until this file changes there again.
 name: Publish
 
 on:
