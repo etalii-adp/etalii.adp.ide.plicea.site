@@ -51,9 +51,9 @@ jobs:
           node-version: '24'
       - name: Build Plicea's pages
         working-directory: plicea
-        # as Publish builds them (etalii.adp spec 105); an empty GITHUB_SHA lets the build take the checkout's commit
-        env:
-          GITHUB_SHA: ''
-        run: npm ci && npm run check && PLICEA_PUBLISH=1 node build.mjs
+        # the published build (etalii.adp spec 105): the showcase is a clone of the commit of Plicea checked out here.
+        # The runner's GITHUB_SHA names this repository's commit and a step cannot set it, so it is taken away and the
+        # build reads the checkout's HEAD
+        run: npm ci && npm run check && env -u GITHUB_SHA PLICEA_PUBLISH=1 node build.mjs
       - name: Put the site together and check its addresses and links
         run: node assemble.mjs
