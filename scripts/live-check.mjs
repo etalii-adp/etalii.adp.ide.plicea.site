@@ -1,5 +1,6 @@
 /* The live check of a publication (etalii.adp spec 105, FR-031): Chromium opens the showcase's IDE on the published
-   site, which clones Plicea's examples through the relay, and waits for Atlas's first level in the Explorer. When it
+   site, makes an account on the sign-in page where it is sent there (accounts are kept in the browser, spec 105
+   amendment 1), and waits for Atlas's first level in the Explorer, which the clone brings through the relay. When it
    does not come, the run fails with what the relay and GitHub answered, so a broken publication is seen at once.
    Usage: node scripts/live-check.mjs [site address], with playwright installed beside it. */
 import { chromium } from 'playwright';
@@ -27,6 +28,18 @@ page.context().on('request', request => {
 let failure = '';
 try {
   await page.goto(`${site}ide/`);
+  /* a browser with no account is sent to the sign-in page: make one, and the showcase opens the IDE on Atlas */
+  const create = page.locator('#createForm:visible');
+  const atlas = page.locator('#tree .row', { has: page.locator('.nm:text-is("Atlas Platform")') }).first();
+  await create.or(atlas).first().waitFor({ timeout: WITHIN });
+  if (await create.isVisible()) {
+    await page.fill('#cr-name', 'Live check');
+    await page.fill('#cr-email', 'live-check@plicea.net');
+    await page.fill('#cr-pw', 'the live check of a publication');
+    await page.fill('#cr-pw2', 'the live check of a publication');
+    await page.locator('#createForm [type=submit]').click();
+    await page.waitForURL(/\/ide\//, { timeout: WITHIN });
+  }
   await page
     .locator('#tree .row', { has: page.locator('.nm:text-is("Atlas Platform")') })
     .first()
