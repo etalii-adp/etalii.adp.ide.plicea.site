@@ -102,3 +102,8 @@ jobs:
         run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Open Atlas on plicea.net
         run: node scripts/live-check.mjs https://plicea.net/
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-check
+          path: live-check.png
