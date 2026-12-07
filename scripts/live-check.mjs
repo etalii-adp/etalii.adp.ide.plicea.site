@@ -16,7 +16,12 @@ page.on('response', response => {
 });
 page.on('requestfailed', request => answers.push(`failed ${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
 page.on('console', message => {
-  if (message.type() === 'error') answers.push(`console: ${message.text()}`);
+  if (message.type() === 'error' || message.type() === 'warning') answers.push(`console: ${message.text()}`);
+});
+page.on('pageerror', error => answers.push(`page error: ${error.message}`));
+/* the clone runs in a shared worker, whose requests the page does not see: the context's do */
+page.context().on('request', request => {
+  if (!request.url().startsWith(site)) answers.push(`asked ${request.method()} ${request.url()}`);
 });
 
 let failure = '';
@@ -29,9 +34,13 @@ try {
   console.log(`${site}ide/ shows Atlas Platform from the clone.`);
 } catch (error) {
   const toast = await page.locator('body > .toast').allInnerTexts().catch(() => []);
+  const shown = await page.evaluate(() => document.body.innerText.slice(0, 2000)).catch(() => '');
+  await page.screenshot({ path: 'live-check.png', fullPage: true }).catch(() => {});
   failure = [
     `${site}ide/ did not show Atlas Platform within ${WITHIN / 1000} s: ${error.message.split('\n')[0]}`,
     ...(toast.length ? ['The page said:', ...toast.map(t => `  ${t}`)] : []),
+    `The page showed: ${shown.replace(/\s+/g, ' ').trim() || 'nothing'}`,
+    `At: ${page.url()}`,
     'What the relay and others answered:',
     ...(answers.length ? answers.slice(-40).map(a => `  ${a}`) : ['  nothing']),
   ].join('\n');
