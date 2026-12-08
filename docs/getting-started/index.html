@@ -18,14 +18,34 @@
       <p class="tagline">From the start page to the example solution in a minute</p>
       <h2>1. The start page</h2>
       <p>The <a href="../../">start page</a> shows one cloud of points that reads, in turn, as text, a diagram, a hierarchy and knowledge. Plicea treats a solution the same way: one model, and the view that fits the question. Choose <strong>Sign In</strong> to go on.</p>
+      <figure>
+        <img src="start-page.png" alt="The Plicea start page: a cloud of points drawn as databases, with the tagline Where every context unfolds and the buttons Sign In, Documentation and ADP." width="1600" height="1000" />
+        <figcaption>The start page.</figcaption>
+      </figure>
+
       <h2>2. Your own account</h2>
       <p>The first time, choose <strong>Create Account</strong> and give a name, an email address and a password; no start code is asked. After that, sign in with the same email address and password. Accounts are kept in this browser only, so they exist nowhere else and another browser has its own. A forgotten password cannot be reset: the account can only be removed with <strong>File › Start Over</strong>.</p>
+      <figure>
+        <img src="create-account.png" alt="The page to create an account, with a name, an email address, a password and the password again." width="1600" height="1000" />
+        <figcaption>Creating an account.</figcaption>
+      </figure>
+
       <p>When you first sign in, your browser fetches the examples from Plicea's repository on GitHub and keeps its own copy of them, a real git repository; this takes a few seconds. Later visits open that copy at once.</p>
       <h2>3. Open the example</h2>
       <p>You see your projects, grouped by workspace. <strong>Examples</strong> holds the example projects as published; you can open and change them, but the workspace itself cannot be renamed or deleted, and nothing new is made in it. <strong>Default</strong> is where your own projects go. Open <strong>Atlas Platform</strong> in Examples, a platform of an energy utility: data and its pipelines, an ontology, AI, analysis, a customer portal and its delivery, all in one hierarchy. <strong>New Project</strong> starts the wizard, which makes a project of your own from a template or a copy of an example.</p>
+      <figure>
+        <img src="projects.png" alt="The projects page, with the workspace Examples and its projects, among them Atlas Platform, and the buttons New Project, Open and Clone Repository." width="1600" height="1000" />
+        <figcaption>The projects, grouped by workspace.</figcaption>
+      </figure>
+
       <p>The menu of a workspace adds a workspace, renames one or deletes one. Deleting asks you to type the workspace's name, and lists every project in it whose work is not on a remote repository: that work is gone for good, because the browser holds the only copy. The last workspace you make projects in cannot be deleted.</p>
       <h2>4. Look around</h2>
       <p>The IDE opens with the Explorer on the left and the document area in the middle. Double-click an item to open it in its tool, or walk the canvas level by level. <a href="../ide/">The IDE</a> explains each part, and <a href="../tools/">Tools</a> lists what each kind of item opens in.</p>
+      <figure>
+        <img src="ide.png" alt="The IDE on Atlas Platform: the Explorer on the left, the canvas of the solution in the middle with its areas and a note, and the toolbox and the properties on the right." width="1600" height="1000" />
+        <figcaption>Atlas Platform in the IDE, as a canvas.</figcaption>
+      </figure>
+
       <div class="note">Everything you change is kept in this browser only, and is there again on your next visit, in every tab you open. You can commit, make branches and look at the history as in any repository. A push of the examples sends nothing anywhere, and nothing you do to them reaches GitHub. To begin again from the examples as published, choose <strong>File › Start Over</strong>; it also removes every account, workspace and project of this browser.</div>
       <h2>5. A project of your own, and its repository</h2>
       <p><strong>New Project</strong> asks, on its last step, where the project's repository goes: GitHub, Azure DevOps, GitLab, Bitbucket, another address, or <strong>Not now</strong>. For a hosting service you fill in its fields, such as the owner, and the address is made for you; a link opens the service's page for a new repository. Nothing is sent until you push. A project whose repository goes nowhere says so in the status bar; pressing that warning, or <strong>Git › Manage Remotes…</strong>, sets a remote up, renames one, changes its address or removes it.</p>
