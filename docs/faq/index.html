@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frequently asked questions · Plicea</title>
+    <link rel="stylesheet" href="../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../">Plicea</a>
+      <a href="../../docs/">Documentation</a>
+      <nav><a href="../../docs/getting-started/">Getting started</a><a href="../../docs/tools/">Tools</a><a href="../../docs/ide/">The IDE</a><a href="../../docs/admin/">Administration</a><a href="../../docs/faq/" aria-current="page">FAQ</a></nav>
+    </header>
+    <main>
+      <h1>Frequently asked questions</h1>
+      <p class="tagline">Where your projects are kept, who can see them, and how to work with others</p>
+      <ul class="faq-index">
+        <li><a href="#stored">On plicea.net, how are my projects stored?</a></li>
+        <li><a href="#access">Can anybody access my projects when they are stored on plicea.net?</a></li>
+        <li><a href="#safe">How can I make sure my project data is stored safely?</a></li>
+        <li><a href="#local">Can I also store my projects locally?</a></li>
+        <li><a href="#collaborate">How can I ask other people to collaborate with me?</a></li>
+        <li><a href="#github">Can I work with plicea.net but store my data on GitHub?</a></li>
+      </ul>
+
+      <h2 id="stored">On plicea.net, how are my projects stored?</h2>
+      <p>In your own web browser, on your own computer. Plicea runs entirely in the browser: your account, your workspaces and your projects are kept in the browser's storage for plicea.net, and no server of Plicea receives or keeps a copy of them.</p>
+      <p>Every project is a real git repository. What you change is saved as you work, and you can commit, make branches and look at the history as in any git repository. Your projects are there again on your next visit and in every tab you open, as long as you use the same browser on the same computer. Another browser, or another computer, starts empty and has accounts of its own.</p>
+
+      <h2 id="access">Can anybody access my projects when they are stored on plicea.net?</h2>
+      <p>No. Because your projects never leave your browser, neither the people behind Plicea nor other visitors of plicea.net can see them. Your work is only shared when you choose to share it:</p>
+      <ul>
+        <li><strong>When you collaborate</strong>, the people who open your link see what you shared, and only while the collaboration runs. See <a href="#collaborate">How can I ask other people to collaborate with me?</a></li>
+        <li><strong>When you push</strong> a project to a repository at GitHub, GitLab, Azure DevOps, Bitbucket or another address, that service keeps a copy, and who can see it is decided by the settings of that repository. Make the repository private if it should stay yours.</li>
+      </ul>
+      <p>Keep in mind that anybody who can use your browser profile on your computer can reach what that browser keeps. On a shared computer, use a browser profile of your own.</p>
+
+      <h2 id="safe">How can I make sure my project data is stored safely?</h2>
+      <p>While a project lives only in your browser, the browser holds its only copy. That copy is gone when you clear the browser's data for plicea.net, when you work in a private or incognito window and close it, or when you choose <strong>File › Start Over</strong>. Some browsers also clear the data of a site by themselves when the computer runs low on disk space.</p>
+      <p>To keep your work safe:</p>
+      <ul>
+        <li><strong>Give every project a remote repository and push to it regularly.</strong> Choose one when you make the project, or later with <strong>Git › Manage Remotes…</strong>. A project without one says so in the status bar. Once your commits are pushed, a copy lives outside your browser.</li>
+        <li><strong>Commit often</strong>, so that every push carries all of your work.</li>
+        <li><strong>Use a private repository</strong> at the hosting service when the project is not meant to be public.</li>
+        <li><strong>Work on your own computer</strong> when your projects should be ordinary files in a folder that your own backups already cover. See <a href="#local">Can I also store my projects locally?</a></li>
+      </ul>
+      <p>When you delete a workspace, Plicea lists every project in it whose work is not on a remote repository yet, so that nothing is lost without warning.</p>
+
+      <h2 id="local">Can I also store my projects locally?</h2>
+      <p>Yes. Plicea also runs on your own computer, where every project is a folder with a git repository in it, read and written with the git of that computer. Nothing is sent anywhere unless you push it yourself. There are two ways to run it:</p>
+      <ul>
+        <li><strong>The desktop app</strong>, for Windows, macOS and Linux. Download the installer from the <a href="https://github.com/etalii-adp/etalii.adp.ide.plicea/releases">releases of Plicea</a>, install it, and open the folder of a repository of yours, or make a new project in it.</li>
+        <li><strong>The download to host</strong>, a program that serves Plicea to a browser, on your own computer or on a server of your organization. It comes with the same releases and needs Node.js 22 and git.</li>
+      </ul>
+      <p>Both need git 2.38 or newer; where none is found, Plicea says so and helps you install it. The first time, you set up an administrator and then make your own account. These accounts belong to that computer alone. How to start it from a clone of Plicea's repository is described in <a href="https://github.com/etalii-adp/etalii.adp.ide.plicea#start-a-real-workspace">Start a real workspace</a>.</p>
+
+      <h2 id="collaborate">How can I ask other people to collaborate with me?</h2>
+      <p>Share a link. Right-click what you want to work on together, such as a document or its canvas, or an area or group in the Explorer, and choose <strong>Collaborate</strong>. Fill in the name the others see, how long the link can be used to join (from 15 minutes to 24 hours), and whether the people who join can edit or only look. Press <strong>Start</strong>, copy the link and send it to them.</p>
+      <figure>
+        <img src="collaborate.png" alt="The Collaborate dialog over a mind map in the IDE, with the name the others see, how long the link can be used to join, and whether people who join can edit." width="1600" height="1000" />
+        <figcaption>Starting a collaboration on a mind map.</figcaption>
+      </figure>
+      <p>Whoever opens the link gives a short name and sees what you shared, and nothing else of your project; they need no account. Everybody sees the others' pointers and changes as they happen, and the avatars show who takes part. Sharing an area or a group shares everything under it, and what you add under it later appears for the others too.</p>
+      <p>While the collaboration runs, <strong>Collaborating</strong> in the same menu lets you change what each person may do, disconnect someone, end a link, add another, or stop. Closing the document, the tab or the window, or signing out, stops it as well.</p>
+      <p>The changes travel directly from browser to browser over an encrypted connection; no server of Plicea sees them. When people on very different networks cannot reach each other, a TURN server of your own can be set in <strong>File › Settings › Collaboration</strong>.</p>
+
+      <h2 id="github">Can I work with plicea.net but store my data on GitHub?</h2>
+      <p>Yes. Give a project a repository at GitHub and push to it: your work stays in your browser as you work, and every push sends your commits to GitHub. GitLab, Azure DevOps, Bitbucket and any other address git can push to work the same way.</p>
+      <ol>
+        <li>Create an empty repository at GitHub; private is best when the project is not meant to be public.</li>
+        <li>In Plicea, choose <strong>GitHub</strong> on the last step of <strong>New Project</strong>, fill in the owner and the repository, and the address is made for you. For a project you already have, use <strong>Git › Manage Remotes…</strong>.</li>
+        <li>To push, make a personal access token at GitHub that may push to that repository and enter it in the push dialog; the dialog links to the page that makes one. Tick <strong>Remember in this browser</strong> to push without it next time. <strong>Git › Forget Credentials</strong> forgets it again.</li>
+      </ol>
+      <figure>
+        <img src="new-project-repository.png" alt="The last step of New Project, where GitHub is chosen as the place of the project's repository, with its owner, its name and the address made from them." width="1600" height="1000" />
+        <figcaption>Choosing GitHub for a new project.</figcaption>
+      </figure>
+      <p>The token goes to GitHub through Plicea's relay, which passes it on and keeps nothing. To open a repository that already exists at GitHub, clone it to your computer and open it in the <a href="#local">desktop app</a>.</p>
+    </main>
+    <footer>Plicea is part of ADP, A Different Perspective. <a href="https://akmeon.net/">About ADP</a></footer>
+  </body>
+</html>
