@@ -51,7 +51,7 @@ jobs:
           node-version: '24'
       - name: Build Plicea's pages
         working-directory: plicea
-        # the published build (etalii.adp spec 105): the showcase is a clone of the commit of Plicea checked out here.
+        # the published build (etalii.adp spec 105): the online version of Plicea is a clone of the commit of Plicea checked out here.
         # The runner's GITHUB_SHA names this repository's commit and a step cannot set it, so it is taken away and the
         # build reads the checkout's HEAD
         run: npm ci && npm run check && env -u GITHUB_SHA PLICEA_PUBLISH=1 node build.mjs
