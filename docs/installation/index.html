@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Installation · Plicea</title>
+    <link rel="stylesheet" href="../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../">Plicea</a>
+      <a href="../../docs/">Documentation</a>
+      <nav><a href="../../docs/getting-started/">Getting started</a><a href="../../docs/installation/" aria-current="page">Installation</a><a href="../../docs/tools/">Tools</a><a href="../../docs/ide/">The IDE</a><a href="../../docs/admin/">Administration</a><a href="../../docs/faq/">FAQ</a></nav>
+    </header>
+    <main>
+      <h1>Installation</h1>
+      <p class="tagline">Plicea on your own computer, as a desktop app or as a service, from a download or with winget</p>
+      <p>On plicea.net Plicea runs in your browser and needs no installation. To work on the files of your own git repositories, with the git of your own computer, install it. It comes in two forms, and both run the same program, with the same pages, accounts and tools:</p>
+      <table>
+        <thead>
+          <tr><th>Form</th><th>What it is</th><th>For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#desktop">The desktop app</a></td><td>Plicea in a window of its own, for Windows, macOS and Linux. It updates itself.</td><td>Working on your own computer</td></tr>
+          <tr><td><a href="#service">The service</a></td><td>Plicea as a program that serves its pages to a browser: one command on Windows, or a download that runs with Node.js or in a container anywhere.</td><td>Working in your own browser, or hosting Plicea for others on a server</td></tr>
+        </tbody>
+      </table>
+      <p>Both are published with every version in the <a href="https://github.com/etalii-adp/etalii.adp.ide.plicea/releases">releases of Plicea</a>, and on Windows both can be installed with <a href="#winget">winget</a>. Versions with <code>-preview</code> in their name are previews, which come first with what is new.</p>
+
+      <h2 id="needs">What you need</h2>
+      <ul>
+        <li><strong>git 2.38 or newer</strong>, for the desktop app and the service alike. In PowerShell, <code>git --version</code> says which one you have. Installed with winget, git comes along where the computer has none. Where the desktop app finds none, it says so and its administration portal installs it for you on Windows and macOS (<strong>File › Open Administration Portal</strong>, then <strong>Settings › Git</strong>, <strong>Download and Install</strong>).</li>
+        <li><strong>Node.js 22 or newer</strong>, only for the download to host that runs with Node.js. The desktop app and the service for Windows bring their own.</li>
+      </ul>
+
+      <h2 id="desktop">The desktop app</h2>
+      <p>Download the file for your computer from the <a href="https://github.com/etalii-adp/etalii.adp.ide.plicea/releases">releases of Plicea</a> and open it:</p>
+      <table>
+        <thead>
+          <tr><th>System</th><th>File</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Windows</td><td><code>Plicea-&lt;version&gt;-win-x64.exe</code>, an installer that asks whether to install for you alone or for everyone on the computer</td></tr>
+          <tr><td>macOS, Apple silicon</td><td><code>Plicea-&lt;version&gt;-mac-arm64.dmg</code></td></tr>
+          <tr><td>macOS, Intel</td><td><code>Plicea-&lt;version&gt;-mac-x64.dmg</code></td></tr>
+          <tr><td>Linux</td><td><code>Plicea-&lt;version&gt;-linux-x86_64.AppImage</code>, or <code>Plicea-&lt;version&gt;-linux-x64.tar.gz</code></td></tr>
+        </tbody>
+      </table>
+      <p>The app is not signed with a certificate yet, so the system asks once before it opens it. On Windows, choose <strong>More info</strong> and then <strong>Run anyway</strong>. On macOS, open <strong>System Settings › Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong> under the message about Plicea.</p>
+      <p>The app starts on your Documents folder, where it lists your projects; <strong>File › Open Folder</strong> opens the folder of a repository you cloned instead, and the app remembers it. The first time, you set up the administration portal (below) and then make your own account.</p>
+      <p>Plicea looks for a newer version when it starts and every 15 minutes after; how often is set in <strong>Settings › Updates</strong>, and <strong>Help › Check for Updates</strong> looks at once. A newer version shows as an <strong>Update Plicea</strong> button at the top right. A preview is told of newer previews and releases, a release only of newer releases. On Windows and with the AppImage the update downloads and installs itself when you quit Plicea, or at once with <strong>Restart to Update</strong>; elsewhere the button opens the release to download.</p>
+
+      <h2 id="service">The service</h2>
+      <p>The service is the program of a Plicea workspace without a window of its own. Started on a folder, it serves Plicea's user portal and administration portal to a browser, on your own computer, or for others on a server. It answers the computer it runs on alone until you tell it otherwise.</p>
+      <h3>As one command on Windows</h3>
+      <p>Download <code>plicea-service-&lt;version&gt;-win-x64.exe</code> from the releases, or install it with <a href="#winget">winget</a>, which puts the command <code>plicea-service</code> on your path. It has Node.js inside it, so only git is needed. In PowerShell:</p>
+      <pre><code>plicea-service C:\git\my-repository</code></pre>
+      <p><code>plicea-service --version</code> says which version you have.</p>
+      <h3>With Node.js, on any system</h3>
+      <p>Download <code>plicea-&lt;version&gt;.zip</code> or <code>plicea-&lt;version&gt;.tar.gz</code> from the releases and unpack it. It holds the program, its README and a Dockerfile. In PowerShell, in the unpacked folder:</p>
+      <pre><code>node adp-workspace.mjs C:\git\my-repository</code></pre>
+      <p>On macOS or Linux, name the folder as that system does, as <code>~/git/my-repository</code>.</p>
+      <h3>Starting it the first time</h3>
+      <p>Name the folder of a repository you cloned, or nothing to start on the folder you are in. The program then says where it can be reached and what its start code is, and opens your browser:</p>
+      <pre><code>Plicea workspace
+  Set up      http://127.0.0.1:4851/admin/
+  Users       http://127.0.0.1:4850/
+  Start code  7K4M-2QXD
+  The user portal opens once the administration portal is set up.
+  Stop with Ctrl+C</code></pre>
+      <p>Set up the administration portal once: a name and a password for the administrator, the start code, and the folder where Plicea keeps its data. Then make your own account at the user portal. The start code is asked for when an account is made or a password is set, is new every time the program starts, and is shown only in its output, so only someone who can see that output can let others in. <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the program, and the same command starts it again.</p>
+      <figure>
+        <img src="set-up.png" alt="The set-up of the administration portal, asking for the administrator's name and password, the start code and the data folder." width="480" height="726" style="max-width: 24rem" />
+        <figcaption>Setting up the administration portal the first time.</figcaption>
+      </figure>
+      <table>
+        <thead>
+          <tr><th>Argument</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>[folder]</code></td><td>The folder it starts on: a folder that holds a project opens that project, any other lists the projects in it</td></tr>
+          <tr><td><code>--port &lt;number&gt;</code></td><td>The port of the user portal (4850, or the next free one)</td></tr>
+          <tr><td><code>--admin-port &lt;number&gt;</code></td><td>The port of the administration portal (the first free one after the user portal's)</td></tr>
+          <tr><td><code>--admin-on-user-port</code></td><td>Both portals on one port, where a proxy in front of it reaches one port alone</td></tr>
+          <tr><td><code>--no-open</code></td><td>Opens no browser</td></tr>
+        </tbody>
+      </table>
+      <h3>On a server, for others</h3>
+      <p>To host Plicea for other people, put a proxy in front of the service that signs people in and serves HTTPS, and tell the service the address people open, as <code>https://plicea.example.org/</code>, in the variable <code>ADP_PUBLIC_URL</code>. In a container, set <code>ADP_BIND_ADDRESS</code> to <code>0.0.0.0</code> as well. The Dockerfile in the download builds an image that does this. In PowerShell, in the unpacked folder:</p>
+      <pre><code>docker build -t plicea .
+docker run --name plicea -p 4850:4850 -p 4851:4851 -v plicea-data:/data -v C:\git:/workspace plicea
+docker logs plicea</code></pre>
+      <p>The logs show the start code and the addresses. Open <code>http://localhost:4851/admin/</code> to set it up, with <code>/data/portal</code> as the data folder, and <code>http://localhost:4850/</code> for the user portal. Every other variable, such as where the data and the settings are kept and what a collaboration connects through, is described in the README in the download.</p>
+
+      <h2 id="winget">With winget, on Windows</h2>
+      <p>winget, the package manager that comes with Windows, installs both forms, and git with them where the computer has none. In PowerShell:</p>
+      <table>
+        <thead>
+          <tr><th>To install</th><th>Releases</th><th>Previews</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The desktop app</td><td><code>winget install EtAlii.Adp.Plicea.Desktop</code></td><td><code>winget install EtAlii.Adp.Plicea.Desktop.Preview</code></td></tr>
+          <tr><td>The service</td><td><code>winget install EtAlii.Adp.Plicea.Service</code></td><td><code>winget install EtAlii.Adp.Plicea.Service.Preview</code></td></tr>
+        </tbody>
+      </table>
+      <p>For example, to install the preview of the desktop app for everyone on the computer, and then the service, and start it on a repository:</p>
+      <pre><code>winget install EtAlii.Adp.Plicea.Desktop.Preview --scope machine
+winget install EtAlii.Adp.Plicea.Service.Preview
+plicea-service C:\git\my-repository</code></pre>
+      <p>Without <code>--scope machine</code> the desktop app is installed for you alone. A version reaches winget a day or two after its release, once winget's catalogue has taken it in, and only once a release of that kind has been published; until there is a release, install the preview. <code>winget upgrade EtAlii.Adp.Plicea.Service.Preview</code> brings the service up to date; the desktop app updates itself as above, and <code>winget upgrade</code> works for it too. Someone who installed releases stays with releases, and someone who installed previews with previews.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Once Plicea runs, <a href="../getting-started/">Getting started</a> shows your way around, and the <a href="../faq/">frequently asked questions</a> say where your projects are kept and how to work with others.</p>
+    </main>
+    <footer>Plicea is part of ADP, A Different Perspective. <a href="https://etalii.net/adp/">About ADP</a></footer>
+  </body>
+</html>

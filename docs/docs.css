@@ -122,9 +122,6 @@ footer {
   color: var(--dim);
   font-size: 0.9em;
 }
-.faq-index {
-  padding-left: 1.2rem;
-}
 figure {
   margin: 1.2rem 0;
 }
@@ -139,4 +136,101 @@ figcaption {
   color: var(--muted);
   font-size: 0.9em;
   margin-top: 6px;
+}
+pre {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 1.6rem 0 0.4rem;
+}
+/* the frequently asked questions: a search box and a button above them, each question a summary that opens its answer */
+.faq-tools {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 1rem;
+}
+.faq-tools input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.faq-tools input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.faq-tools button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.faq-tools button:hover {
+  border-color: var(--accent);
+}
+.faq-none {
+  color: var(--muted);
+}
+.faq-group h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 2rem 0 0.4rem;
+}
+details.faq {
+  border-bottom: 1px solid var(--line);
+}
+details.faq summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+  list-style: none;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq summary::before {
+  content: '›';
+  color: var(--muted);
+  display: inline-block;
+  width: 0.8em;
+  transition: transform 0.15s;
+}
+details.faq[open] summary::before {
+  transform: rotate(90deg);
+}
+details.faq summary h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+details.faq summary:hover h3 {
+  color: var(--link);
+}
+.faq-answer {
+  padding: 0 0 1rem 1.3rem;
+}
+.faq-answer > :first-child {
+  margin-top: 0;
 }
