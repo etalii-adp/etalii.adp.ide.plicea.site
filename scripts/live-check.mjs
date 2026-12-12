@@ -1,4 +1,4 @@
-/* The live check of a publication (etalii.adp spec 105, FR-031): Chromium opens the showcase's IDE on the published
+/* The live check of a publication (etalii.adp spec 105, FR-031): Chromium opens the IDE of the online version on the published
    site, makes an account on the sign-in page where it is sent there (accounts are kept in the browser, spec 105
    amendment 1), and waits for Atlas's first level in the Explorer, which the clone brings through the relay. When it
    does not come, the run fails with what the relay and GitHub answered, so a broken publication is seen at once.
@@ -28,7 +28,7 @@ page.context().on('request', request => {
 let failure = '';
 try {
   await page.goto(`${site}ide/`);
-  /* a browser with no account is sent to the sign-in page: make one, and the showcase opens the IDE on Atlas */
+  /* a browser with no account is sent to the sign-in page: make one, and the online version opens the IDE on Atlas */
   const create = page.locator('#createForm:visible');
   const atlas = page.locator('#tree .row', { has: page.locator('.nm:text-is("Atlas Platform")') }).first();
   await create.or(atlas).first().waitFor({ timeout: WITHIN });

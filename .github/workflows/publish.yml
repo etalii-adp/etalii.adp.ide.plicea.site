@@ -61,7 +61,7 @@ jobs:
       - if: steps.find.outputs.run != ''
         name: Build Plicea's pages
         working-directory: plicea
-        # the published build (etalii.adp spec 105): the showcase is a clone of the commit of Plicea checked out here.
+        # the published build (etalii.adp spec 105): the online version of Plicea is a clone of the commit of Plicea checked out here.
         # The runner's GITHUB_SHA names this repository's commit and a step cannot set it, so it is taken away and the
         # build reads the checkout's HEAD
         run: npm ci && npm run check && env -u GITHUB_SHA PLICEA_PUBLISH=1 node build.mjs
@@ -87,7 +87,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # After publishing, the showcase must open Atlas from the clone, through the relay (etalii.adp spec 105, FR-031).
+  # After publishing, the online version must open Atlas from the clone, through the relay (etalii.adp spec 105, FR-031).
   live:
     needs: deploy
     runs-on: ubuntu-latest
