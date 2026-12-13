@@ -1,7 +1,7 @@
 /* Puts the website of plicea.net together (etalii.adp spec 103, contracts/site-layout.md):
    node assemble.mjs [--plicea <folder>] [--out <folder>]
 
-   Plicea's built pages (`dist/` of a clone of etalii.adp.ide.plicea, `plicea/` by default) are copied to the output
+   Plicea's built pages (`dist/pages/` of a clone of etalii.adp.ide.plicea, `plicea/` by default) are copied to the output
    folder (`site/`), then this repository's `docs/` and `404.html` beside them, and `version.json` says which commits
    of the two repositories the publication is of. A file of this repository never replaces one of Plicea's: that is
    refused, so the two never silently shadow each other. Then every address the site must answer is checked, and every
@@ -18,7 +18,8 @@ const option = (name, otherwise) => {
 };
 const plicea = resolve(option('--plicea', join(here, 'plicea')));
 const out = resolve(option('--out', join(here, 'site')));
-const built = join(plicea, 'dist');
+/* the pages are in dist/pages/ of Plicea's build, beside the program in dist/workspace/; before that they were dist/ itself */
+const built = existsSync(join(plicea, 'dist', 'pages')) ? join(plicea, 'dist', 'pages') : join(plicea, 'dist');
 
 /* what this repository adds to Plicea's pages */
 const OWN = ['docs', '404.html'];

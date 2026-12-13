@@ -63,8 +63,9 @@ jobs:
         working-directory: plicea
         # the published build (etalii.adp spec 105): the online version of Plicea is a clone of the commit of Plicea checked out here.
         # The runner's GITHUB_SHA names this repository's commit and a step cannot set it, so it is taken away and the
-        # build reads the checkout's HEAD
-        run: npm ci && npm run check && env -u GITHUB_SHA PLICEA_PUBLISH=1 node build.mjs
+        # build reads the checkout's HEAD. The build is scripts/build.mjs since Plicea's scripts moved there (build.mjs at
+        # the root before)
+        run: npm ci && npm run check && env -u GITHUB_SHA PLICEA_PUBLISH=1 node $( [ -f scripts/build.mjs ] && echo scripts/build.mjs || echo build.mjs )
       - if: steps.find.outputs.run != ''
         name: Put the site together and check its addresses and links
         run: node assemble.mjs
