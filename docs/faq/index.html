@@ -97,7 +97,7 @@
           <div class="faq-answer">
             <p>In three ways, which work together: live, through git, and with agents.</p>
             <ul>
-              <li><strong>Live, with a link.</strong> Share a document, its canvas, or an area or group of the Explorer with <strong>Collaborate</strong>, and everybody who opens the link works on it with you at the same time, seeing each other's pointers and changes as they happen. They need no account. The tools whose documents can be shared include the mind map, the causal loop diagram, the knowledge designer, Scribbles, the map and its GeoJSON data, the Markdown and HTML documents, the prompt queue and the Spec Kit. How to start one is described in <a href="#collaborate">How can I ask other people to collaborate with me?</a></li>
+              <li><strong>Live, with a link.</strong> Share a document, its canvas, or an area or group of the Explorer with <strong>Collaborate</strong>, and everybody who opens the link works on it with you at the same time, seeing each other's pointers and changes as they happen. They need no account. The tools whose documents can be shared include the mind map, the causal loop diagram, the knowledge designer, Scribbles, the map and its GeoJSON data, NATO Vector Graphics data, the Markdown and HTML documents, the prompt queue and the Spec Kit. How to start one is described in <a href="#collaborate">How can I ask other people to collaborate with me?</a></li>
               <li><strong>Through git.</strong> Every project is a git repository, so a team works on it as on any repository: each person on a clone of their own, at plicea.net or on their own computer, on a branch of their own where they like. <strong>Push</strong> sends your commits to the remote repository, and <strong>Update Project</strong> (<kbd>Ctrl</kbd>+<kbd>T</kbd>) takes in what others pushed. Where somebody pushed before you, Plicea offers <strong>Merge and Push Again</strong>. The Git tool window shows the branches and the history of everyone's work. To give a project a remote repository, see <a href="#github">Can I work with plicea.net but store my data on GitHub?</a></li>
               <li><strong>With agents.</strong> People and agents work in the same hierarchy. An agent's change is one step that <strong>Edit › Undo</strong> takes back, under its own name, and it is committed and pushed like everyone else's. See <a href="#agents">How can LLM and agentic capabilities be used in Plicea?</a></li>
             </ul>
@@ -143,7 +143,7 @@
               <figcaption>Choosing a model and its API in the Settings.</figcaption>
             </figure>
             <p>Like every setting, the agent can be chosen for you alone, for a workspace, for a project, or by the administrator for everyone, with <strong>Store changes in</strong>. Your API key is kept by the Plicea program on your computer, for you or for the whole installation, and never in a project's files, which are committed and shared; the command of a coding agent and the address of an API are never taken from a project's files either. The desktop app and the service reach a model; on plicea.net, which keeps no secrets, an example agent answers from the project without any model.</p>
-            <p>The agent does more than answer. Each tool gives it what it can do with that tool's documents, so that it can read the hierarchy, add and rename items, put notes and arrows on a canvas, and read and change causal loop diagrams, mind maps, knowledge tables, Scribbles, Markdown documents, maps and their GeoJSON data. Every change it makes is one step of <strong>Edit › Undo</strong>, named after what the agent did, and shows in the document as anybody's change does.</p>
+            <p>The agent does more than answer. Each tool gives it what it can do with that tool's documents, so that it can read the hierarchy, add and rename items, put notes and arrows on a canvas, and read and change causal loop diagrams, mind maps, knowledge tables, Scribbles, Markdown documents, maps and their GeoJSON data, and NATO Vector Graphics data. Every change it makes is one step of <strong>Edit › Undo</strong>, named after what the agent did, and shows in the document as anybody's change does.</p>
             <p>Plicea also helps you work with agents elsewhere: the <a href="#prompts">prompt queue</a> keeps the prompts you give an AI, and the <a href="#spec-kit">Spec Kit designer</a> copies a prompt that asks an agent to implement the tasks you selected.</p>
           </div>
         </details>
@@ -163,6 +163,18 @@
             </figure>
             <p>The tabs <strong>All</strong>, <strong>Prepared</strong>, <strong>Processing</strong> and <strong>Processed</strong> show the entries in that state, with how many there are, and the search keeps those that hold what you type. Press the <strong>Type</strong> header to sort by type, and drag its border to make the column wider. Move entries with <kbd>Alt</kbd>+<kbd>↑</kbd> and <kbd>Alt</kbd>+<kbd>↓</kbd>. Which tab you chose, what you searched and how wide the column is are kept in your browser, never in the file.</p>
             <p>Because a queue is a plain Markdown file in your project, it is versioned with your work, readable in any editor, as easy for an agent to read and update as it is for you, and it can be worked on together in a <a href="#collaborate">collaboration</a>. Every change writes only the lines it changed.</p>
+          </div>
+        </details>
+        <details class="faq" id="nvg">
+          <summary><h3>Can Plicea show military symbols on a map?</h3></summary>
+          <div class="faq-answer">
+            <p>Yes, with <strong>NATO Vector Graphics data</strong>: a <code>.nvg</code> file in the NVG format NATO uses to exchange overlays of military symbols and shapes. Plicea shows its elements on a map, with each symbol drawn as the standard draws it, and as a table you can search.</p>
+            <ol>
+              <li>Add <strong>NATO Vector Graphics data</strong> from the Toolbox to a level of your project, or put an <code>.nvg</code> file there.</li>
+              <li>Draw on the map with the Toolbox: a point, a line or an area, or a point with one of the common unit symbols. Drag what is there to move or reshape it, and choose Delete to take it away.</li>
+              <li>Select an element to change its label, symbol, modifiers and place in the Properties. Choose the base layer of the map and the NVG version of the file in the Properties of the item.</li>
+            </ol>
+            <p>Plicea checks the file against the NVG schema of its version whenever it changes, and lists what does not fit in the Problems, at its line. Every change writes only what it changed, so the rest of the file stays as you or another program wrote it. An overlay can be a layer of a map view, beside GeoJSON data, and its elements can be linked with items of other documents. The agent can draw on it too, and it can be shared in a <a href="#collaborate">collaboration</a>. The example project has one, "Outage response", in its Map data.</p>
           </div>
         </details>
         <details class="faq" id="spec-kit">
