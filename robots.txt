@@ -1,0 +1,5 @@
+# plicea.net welcomes every crawler. The sitemap lists the pages worth finding: the start page and the documentation.
+User-agent: *
+Allow: /
+
+Sitemap: https://plicea.net/sitemap.xml
