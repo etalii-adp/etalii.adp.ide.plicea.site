@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cascading dependency graph · Plicea</title>
+    <meta name="description" content="The cascading dependency graph of Plicea: when does a system, a setup or a situation fail? Thresholds per element show how a failure spreads, in IT and in society, with a city power outage worked through." />
+    <link rel="canonical" href="https://plicea.net/docs/tools/cascading-dependency-graph/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plicea" />
+    <meta property="og:title" content="Cascading dependency graph · Plicea" />
+    <meta property="og:description" content="When does a system, a setup or a situation fail? Thresholds per element show how a failure spreads, in IT and in society, with a city power outage worked through." />
+    <meta property="og:url" content="https://plicea.net/docs/tools/cascading-dependency-graph/" />
+    <link rel="stylesheet" href="../../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../../">Plicea</a>
+      <a href="../../../docs/">Documentation</a>
+      <nav><a href="../../../docs/getting-started/">Getting started</a><a href="../../../docs/installation/">Installation</a><a href="../../../docs/tools/" aria-current="page">Tools</a><a href="../../../docs/ide/">The IDE</a><a href="../../../docs/admin/">Administration</a><a href="../../../docs/faq/">FAQ</a></nav>
+    </header>
+    <main>
+      <h1>Cascading dependency graph</h1>
+      <p class="tagline">When does a system, a setup or a situation fail?</p>
+
+      <h2>Why it exists</h2>
+      <p>Again and again a team has to look at a system, a setup or a situation and ask what happens when something breaks. Which part goes down with it? Which part only gets worse, and which part holds? Where does the damage stop? That question comes up after an incident, in a risk assessment, when a continuity plan is written and when a crisis exercise is prepared.</p>
+      <p>An ordinary dependency graph is too simple for it. It shows that one thing depends on another, but not when that thing fails. Most things do not fail the moment one of their inputs fails. A web shop runs on three servers, so it carries on when one of them stops. A hospital has its own generators, so it still works when the grid is gone. A town gets its bread from several bakeries, so it is still fed when one of them closes. Whether a failure spreads depends on how much an element can do without, and a plain arrow says nothing about that.</p>
+      <p>The cascading dependency graph gives each element that missing piece. Each element has a <strong>knockout threshold</strong>: the share of its inputs that must have failed before it fails itself, 75% unless you set another. It can also have a <strong>warning threshold</strong>: the share at which it is still standing but has trouble. An element that has failed is red, one in trouble is yellow, and one that is fine is green. Mark an element <strong>critical</strong>, by pressing its circle, and it has failed whatever its inputs are. That is how you ask "what if this goes?". Every state is worked out again the moment you change something, so you see the failure travel through the graph and see where it stops.</p>
+
+      <h2>Examples from IT</h2>
+      <ul>
+        <li><strong>A replicated database.</strong> A database cluster of three nodes needs two of them to agree. Give the cluster a knockout threshold of 60% and a warning threshold of 30%. One failed node, a third of its inputs, makes it yellow: it still answers, but it has no spare left. Two failed nodes make it red, and so does every service that cannot do without it.</li>
+        <li><strong>An online checkout.</strong> A checkout depends on sign-in, the product catalogue, the payment provider and the stock service. Losing the catalogue's recommendations is a nuisance, but losing payment is the end. Split payment out as a critical input of its own, or give the checkout a low knockout threshold, and the graph shows that one payment outage takes down the checkout and everything that waits on orders.</li>
+        <li><strong>A cloud region.</strong> Services spread over three availability zones survive the loss of one zone, but not when the shared identity service or the one DNS zone they all use goes. Mark the identity service critical and you see which services were only ever redundant on paper.</li>
+        <li><strong>A build and release chain.</strong> A release depends on the source host, the package registry, the build runners and the signing key. Runners come in numbers, so they get a high threshold. The signing key does not, and marking it critical shows at once that no release leaves the building without it.</li>
+      </ul>
+
+      <h2>Examples from society and geopolitics</h2>
+      <ul>
+        <li><strong>Food supply.</strong> A region's supermarkets depend on distribution centres, lorries, diesel, card payments and the staff who can get to work. Imports of fertiliser and grain depend on a few ports and shipping routes. Mark one strait or port critical and the graph shows which shelves stay full, which empty slowly and which empty at once.</li>
+        <li><strong>Energy imports and industry.</strong> A chemical plant runs on gas from two suppliers and on electricity, and its products feed fertiliser, plastics and medicine makers. When one supplier is sanctioned or a pipeline is cut, half of its gas is gone. Whether that stops the plant depends on its threshold, and whether it stops the hospitals depends on theirs.</li>
+        <li><strong>A coalition government.</strong> A government stands as long as enough of its parties support it. With four parties, a knockout threshold of 50% says that the loss of two of them brings it down. Its policies and agencies depend on it in turn, so one party walking out can be traced to the programmes that come to a stop.</li>
+        <li><strong>Medicine supply.</strong> A country's antibiotics depend on a handful of factories for their active ingredients, often abroad, and on transport and customs. One export ban marked critical shows which medicines run short first and which have a second source.</li>
+      </ul>
+
+      <h2>A city without power</h2>
+      <p>The graph below thinks through a large power outage in a city. The high-voltage grid that feeds the city is marked critical: it has failed. Everything else follows from the thresholds.</p>
+      <figure>
+        <img src="city-power-outage.png" alt="A cascading dependency graph of a city power outage. The high-voltage grid, the city substations, traffic lights, petrol stations, the mobile network and card payments are red. Road transport, fuel resupply, water pumping, the hospital, food shops and public information are yellow. Diesel stock, backup generators, the emergency radio, police on crossings, mast batteries, cash at hand, battery radios and the help points are green. The hospital is selected, and the Properties show its thresholds as sliders and its three inputs." width="1600" height="1000" />
+        <figcaption>A city power outage, with the hospital selected.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>The technical necessities fail first.</strong> The city substations have the grid as their only input, so they go red, and with them the traffic lights and the petrol stations, whose pumps run on mains power. The mobile network relies on the substations and on the batteries in its masts. Those batteries last a few hours, so the network has a knockout threshold of 50%: with half of its inputs gone it is red.</li>
+        <li><strong>The backup systems hold.</strong> The backup generators run on the diesel stock and on fuel resupply, and neither of those is red, so the generators stay green. The hospital depends on the substations, the generators and water pumping. One of its three inputs is red, a third, which is above its warning threshold of 30% and below its knockout threshold of 75%. It is yellow: it works, on its reserves.</li>
+        <li><strong>The outage procedures form a loop.</strong> Without traffic lights, the police direct traffic at the main crossings. They do that over the emergency radio, which runs on the backup generators. The generators need fuel resupply, which needs road transport, and road transport needs the police on the crossings. That loop holds as long as nothing from outside it fails. A loop is never red because of itself: an element in it goes red only through red inputs that, in the end, come from outside the loop. Road transport and fuel resupply each have half of their inputs red, which reaches their warning thresholds but not their knockout thresholds, so they are yellow. Mark the diesel stock critical as well and the generators turn yellow, running on what is resupplied. Lower their knockout threshold to 50% and they go red, and with them the emergency radio, the police on the crossings, road transport, fuel resupply, water pumping and the hospital.</li>
+        <li><strong>The civilian alternatives keep the city going when all else fails.</strong> Card payments are red, because both the network and the mains are gone. Food shops still sell for cash, so with cash at hand they are yellow instead of red. Public information no longer reaches phones, but it reaches battery radios and the emergency radio, so it is yellow too. The neighbourhood help points, where people get water, news and a place to charge a phone, run on the generators and on public information, and they are green.</li>
+      </ul>
+      <p>Change a threshold and see what changes. Should the hospital fall as soon as its water fails? Lower its knockout threshold. How long can the masts run? Mark their batteries critical to see the city after the first night. A graph like this is no simulation of the grid. It is a way to make what everyone assumes visible, so that it can be discussed and improved before the day it is needed.</p>
+
+      <h2>Working with it</h2>
+      <ul>
+        <li>Add an element from the Toolbox, or drag from a side of a box and let go on empty space. Drag from a side of a box to another box to make it an input of that box. Dependencies may go round in a circle.</li>
+        <li>Select an element to set its knockout and warning thresholds with sliders in the Properties. The warning threshold can also be None. The Properties also say why an element has its state, for example "1 of 3 inputs red (33%)".</li>
+        <li>Press an element's circle, or tick Critical in the Properties, to mark it critical. A critical element is always red.</li>
+        <li>The graph is one file of your project. It is read and checked whenever it changes, and whatever is wrong in it, such as a dependency on an element that is not there, is listed in Problems.</li>
+        <li>Share it with Collaborate to think it through together, or ask the agent to add elements and dependencies, change thresholds and say which elements go red.</li>
+        <li>New Project offers it under Knowledge management, as a cascading dependency graph.</li>
+      </ul>
+      <p><a href="../../../docs/tools/">All tools</a></p>
+    </main>
+    <footer>Plicea is part of ADP, A Different Perspective. <a href="https://etalii.net/adp/">About ADP</a></footer>
+  </body>
+</html>
