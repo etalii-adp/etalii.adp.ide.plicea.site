@@ -5,7 +5,10 @@
    folder (`site/`), then this repository's `docs/` and `404.html` beside them, and `version.json` says which commits
    of the two repositories the publication is of. A file of this repository never replaces one of Plicea's: that is
    refused, so the two never silently shadow each other. Then every address the site must answer is checked, and every
-   link of the documentation. Anything wrong ends the run with a code other than 0, so nothing is published. */
+   link of the documentation. Last, `sitemap.xml` lists the pages a search engine should find (the start page and every
+   page of the documentation, not the pages of the online version of Plicea a person works in), each of which is given
+   its canonical address where it has none and must say its title and description. Anything wrong ends the run with a
+   code other than 0, so nothing is published. */
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
@@ -22,7 +25,9 @@ const out = resolve(option('--out', join(here, 'site')));
 const built = existsSync(join(plicea, 'dist', 'pages')) ? join(plicea, 'dist', 'pages') : join(plicea, 'dist');
 
 /* what this repository adds to Plicea's pages */
-const OWN = ['docs', '404.html'];
+const OWN = ['docs', '404.html', 'robots.txt'];
+/* the address the site is published at */
+const SITE = 'https://plicea.net/';
 /* the addresses the site must answer, each a file that is there and not empty (contracts/site-layout.md, FR-008) */
 const REQUIRED = ['index.html', 'login/index.html', 'docs/index.html', 'admin/index.html', 'ide/index.html', '404.html'];
 
@@ -113,6 +118,38 @@ for (const page of linked) {
     if (!found) problems.push(`${page} links to ${link}, which the site does not have`);
   }
 }
+
+/* The pages a search engine should find, each at its address: the start page and every page of the documentation. The
+   pages of the online version of Plicea (sign in, the IDE, the administration portal and the rest) are where a person
+   works, so they are no part of it. */
+const indexed = [
+  'index.html',
+  ...(existsSync(join(out, 'docs')) ? files(join(out, 'docs')).map(path => `docs/${path}`) : [])
+    .filter(path => path.endsWith('/index.html'))
+    .sort(),
+];
+const addressOf = page => SITE + page.replace(/index\.html$/, '');
+for (const page of indexed) {
+  const file = join(out, ...page.split('/'));
+  let html = readFileSync(file, 'utf8');
+  const address = addressOf(page);
+  /* a page of Plicea does not know the address it is published at: it is given it here */
+  if (!/<link rel="canonical"/.test(html)) {
+    html = html.replace(/<\/title>/, `</title>\n<link rel="canonical" href="${address}">`);
+    writeFileSync(file, html);
+  }
+  const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
+  if (canonical !== address) problems.push(`${page} says its address is ${canonical}, not ${address}`);
+  if (!/<title>[^<]+<\/title>/.test(html)) problems.push(`${page} has no title`);
+  if (!/<meta name="description" content="[^"]+"/.test(html)) problems.push(`${page} has no description`);
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) problems.push(`${page} asks not to be indexed`);
+}
+writeFileSync(
+  join(out, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    indexed.map(page => `  <url><loc>${addressOf(page)}</loc></url>\n`).join('') +
+    '</urlset>\n',
+);
 
 if (problems.length) {
   console.error(`The website of plicea.net cannot be published:\n- ${problems.join('\n- ')}`);
