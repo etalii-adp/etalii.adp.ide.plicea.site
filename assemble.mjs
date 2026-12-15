@@ -24,12 +24,14 @@ const out = resolve(option('--out', join(here, 'site')));
 /* the pages are in dist/pages/ of Plicea's build, beside the program in dist/workspace/; before that they were dist/ itself */
 const built = existsSync(join(plicea, 'dist', 'pages')) ? join(plicea, 'dist', 'pages') : join(plicea, 'dist');
 
+/* the IndexNow key, served at the root of the host (etalii.adp spec 118, FR-020, FR-021) */
+const KEY = 'a99dcd1913e9ef977c35eead72a56cd8.txt';
 /* what this repository adds to Plicea's pages */
-const OWN = ['docs', '404.html', 'robots.txt'];
+const OWN = ['docs', '404.html', 'robots.txt', KEY];
 /* the address the site is published at */
 const SITE = 'https://plicea.net/';
 /* the addresses the site must answer, each a file that is there and not empty (contracts/site-layout.md, FR-008) */
-const REQUIRED = ['index.html', 'login/index.html', 'docs/index.html', 'admin/index.html', 'ide/index.html', '404.html'];
+const REQUIRED = ['index.html', 'login/index.html', 'docs/index.html', 'admin/index.html', 'ide/index.html', '404.html', KEY];
 
 const problems = [];
 

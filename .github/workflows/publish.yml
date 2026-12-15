@@ -88,6 +88,20 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
+  # After publishing, tell the search engines that take part in IndexNow which pages plicea.net has (etalii.adp spec 118,
+  # FR-022). A failed request is a warning, never a failed publication (FR-023).
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Announce the pages
+        run: node indexnow.mjs --key a99dcd1913e9ef977c35eead72a56cd8.txt --sitemap https://plicea.net/sitemap.xml
+
   # After publishing, the online version must open Atlas from the clone, through the relay (etalii.adp spec 105, FR-031).
   live:
     needs: deploy
