@@ -177,6 +177,23 @@
             <p>Plicea checks the file against the NVG schema of its version whenever it changes, and lists what does not fit in the Problems, at its line. Every change writes only what it changed, so the rest of the file stays as you or another program wrote it. An overlay can be a layer of a map view, beside GeoJSON data, and its elements can be linked with items of other documents. The agent can draw on it too, and it can be shared in a <a href="#collaborate">collaboration</a>. The example project has one, "Outage response", in its Map data.</p>
           </div>
         </details>
+        <details class="faq" id="typescript">
+          <summary><h3>Can Plicea check and build a TypeScript component?</h3></summary>
+          <div class="faq-answer">
+            <p>Yes. A <strong>TypeScript component</strong> is a folder with a component of your user interface: its source, tests and stories, shown as cards on a canvas. Plicea checks its types with TypeScript's own compiler whenever a file of it changes, on plicea.net as well as on your own computer, without anything to install.</p>
+            <ol>
+              <li>Add a <strong>TypeScript component</strong> from the Toolbox, or open the one of the example project, "Live outage map", under Components.</li>
+              <li>Change its code. The number of errors stands above the canvas, with the version of TypeScript that found them, and each error is in the <strong>Problems</strong> tool window. Click one to open the file at its line.</li>
+              <li>On your own computer, with Node.js installed, use the buttons beside that number to install the packages of the component and to build it. What that writes shows as it comes, and you can stop it.</li>
+            </ol>
+            <figure>
+              <img src="typescript-component.png" alt="The Live outage map component on its canvas, with one error counted above it beside the buttons that install and build it, and the error with its file in the Problems tool window." width="1600" height="1000" />
+              <figcaption>A type error of a component, above its canvas and in the Problems.</figcaption>
+            </figure>
+            <p>The component's own <code>tsconfig.json</code> says how strictly it is checked. Where its packages are not installed, one warning names the ones whose types are missing, and what the code uses of them is not checked. A build runs the <code>build</code> script of the component's own <code>package.json</code>, so what it makes is what you get by running that script yourself. Plicea never installs or builds by itself.</p>
+            <p>The <a href="#agents">agent</a> can read what the check found and build the component for you, and in a <a href="#collaborate">collaboration</a> the people who join see the errors too. To switch the check off for a project, use <strong>File › Settings › Tools › TypeScript component</strong>.</p>
+          </div>
+        </details>
         <details class="faq" id="spec-kit">
           <summary><h3>How can I work with GitHub Spec Kit?</h3></summary>
           <div class="faq-answer">
