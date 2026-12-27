@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The policy fits on a page. The problem does not. · Plicea</title>
+    <meta name="description" content="Policy makers are handed AI tools that read text and write text. Why that is not enough for solid insight, a checkable line of reasoning or proof, and which tools to combine instead." />
+    <link rel="canonical" href="https://plicea.net/docs/articles/policy-needs-more-than-text/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Plicea" />
+    <meta property="og:title" content="The policy fits on a page. The problem does not." />
+    <meta property="og:description" content="Policy makers are handed AI tools that read text and write text. Why that is not enough for solid insight, a checkable line of reasoning or proof, and which tools to combine instead." />
+    <meta property="og:url" content="https://plicea.net/docs/articles/policy-needs-more-than-text/" />
+    <meta property="og:image" content="https://plicea.net/docs/articles/policy-needs-more-than-text/cascade.png" />
+    <meta property="article:published_time" content="2026-12-27" />
+    <link rel="stylesheet" href="../../../common/css/tokens.css" />
+    <link rel="stylesheet" href="../../../docs/docs.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../../">Plicea</a>
+      <a href="../../../docs/">Documentation</a>
+      <nav><a href="../../../docs/getting-started/">Getting started</a><a href="../../../docs/installation/">Installation</a><a href="https://akmeon.net/tools/?hosts=plicea">Tools</a><a href="../../../docs/ide/">The IDE</a><a href="../../../docs/admin/">Administration</a><a href="../../../docs/faq/">FAQ</a></nav>
+    </header>
+    <main class="article">
+      <h1>The policy fits on a page. The problem does not.</h1>
+      <p class="tagline">Why policy makers need more than tools that read and write text</p>
+      <p class="article-date"><time datetime="2026-12-27">27 December 2026</time></p>
+      <p>Policy work has a new colleague. It reads a hundred reports before lunch, writes the summary and drafts the letter to parliament. In a British government trial, 20,000 civil servants used generative AI for three months to draft documents, summarise meetings and streamline consultations, and reported saving 26 minutes a day.</p>
+      <p class="article-sources"><a href="https://www.gov.uk/government/news/landmark-government-trial-shows-ai-could-save-civil-servants-nearly-2-weeks-a-year">UK government, 2025</a></p>
+      <p>That is time well saved. But look at what goes in and what comes out: text, and more text. The hard part of policy was never typing. It is understanding a problem in which everything pulls on everything else, agreeing on that understanding with people who disagree, and being able to show, years later, why a choice was made. For that work, a toolset with text at its centre is not the ideal one. It is the wrong shape.</p>
+      <nav class="article-summary" aria-label="Contents">
+        <p class="article-summary-label">In this article</p>
+        <ol>
+          <li><a href="#what-the-text-leaves-out">What the text leaves out</a></li>
+          <li><a href="#a-line-of-reasoning-is-not-a-paragraph">A line of reasoning is not a paragraph</a></li>
+          <li><a href="#when-somebody-asks-for-proof">When somebody asks for proof</a></li>
+          <li><a href="#which-tools-for-which-question">Which tools for which question</a></li>
+          <li><a href="#where-text-and-agents-do-belong">Where text and agents do belong</a></li>
+          <li><a href="#a-need-for-new-perspectives">A need for new perspectives</a></li>
+        </ol>
+      </nav>
+
+      <p class="article-eyebrow">The first problem</p>
+      <h2 id="what-the-text-leaves-out">What the text leaves out</h2>
+      <p>Here is a street with electric cars, as a memo would put it:</p>
+      <blockquote><p>The growing number of electric cars raises the evening peak and leads to congestion on the grid. Reinforcement takes time, so waiting times for a connection increase. Smart charging can reduce the peak.</p></blockquote>
+      <p>Every sentence is true. Now the same street as a causal loop diagram:</p>
+      <figure class="wide">
+        <a href="loops.png"><img src="loops.png" width="1360" height="800" alt="A causal loop diagram in Plicea: electric cars, the evening peak, congestion, waiting time for a connection, grid reinforcement and smart charging, joined by arrows with a plus or a minus into three balancing loops." loading="lazy" /></a>
+        <figcaption>The same subject as a causal loop diagram, in the example project Smart Charging Strategy.</figcaption>
+      </figure>
+      <p>The memo names the parts. The diagram shows what they do to each other. Waiting times slow down the arrival of new cars, so the problem partly brakes itself. Both remedies work with a delay, drawn as two short strokes on the arrow. Three loops run through the same point, so touching one moves the others. Hardly any of that is in the memo, and nothing in the memo tells you that it is missing.</p>
+      <p>Text runs in one direction: one word after the other. Loops, places, dependencies and simultaneous events do not. To write them down, somebody has to flatten them, and the reader has to rebuild them in their head. Larkin and Simon argued in 1987 that a diagram and a text can hold the same information and still differ greatly in how easily people can find it and reason with it.</p>
+      <p>A summary flattens once more, and a machine does it with more confidence than a person. When researchers compared 4,900 summaries by language models with the scientific texts they came from, several leading models claimed more than the study did in 26 to 73% of the cases, even when asked to be accurate. In a direct comparison their summaries were nearly five times as likely to contain such broad claims as those written by people. The words that go first are the small ones: <em>in this group</em>, <em>under these conditions</em>, <em>for now</em>. In policy, those are the words that matter.</p>
+      <p class="article-sources"><a href="https://doi.org/10.1111/j.1551-6708.1987.tb00863.x">Larkin and Simon, 1987</a> · <a href="https://arxiv.org/abs/2504.00025">Peters and Chin-Yee, 2025</a></p>
+      <aside class="article-adp" aria-label="ADP angle">
+        <p class="article-adp-label">ADP angle</p>
+        <p>Nothing has to be redrawn to be seen differently. The same points are text from one side, a diagram from the next, then a hierarchy, then knowledge. A tool should hold one model, and offer the view that fits the question.</p>
+      </aside>
+
+      <p class="article-eyebrow">The second problem</p>
+      <h2 id="a-line-of-reasoning-is-not-a-paragraph">A line of reasoning is not a paragraph</h2>
+      <p>Ask a language model why it reached a conclusion, and it will write a convincing explanation. That explanation is also generated text. In an experiment by Anthropic, which makes such models itself, models were slipped a hint that led them to an answer. In the explanation of how they got there, one model mentioned the hint 25% of the time, the other 39%. The reasoning on the page was often not the reasoning that was used.</p>
+      <p>It goes wrong in practice too. In 2025 Deloitte agreed to repay part of its fee for a report of 440,000 Australian dollars to the Australian government, about automated penalties in the welfare system. The report cited academic work that does not exist and quoted a judgment with words the judge never wrote. The revised version disclosed that a language model had been used. It took one attentive university researcher to notice, because on the page an invented source looks exactly like a real one.</p>
+      <p class="article-sources"><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think">Anthropic, 2025</a> · <a href="https://www.yahoo.com/news/articles/deloitte-partially-refund-australian-government-070855665.html">Associated Press, 2025</a></p>
+      <p>A better prompt does not solve this. Prose lets a claim stand without support, and no prompt can guarantee that the support is there. A structure can at least make its absence visible. Below, the findings on litter in a Dutch city are rows, not sentences. Each one says when it was found, where it comes from and, above all, <strong>how we know</strong>: measured, counted by volunteers, or from people who call.</p>
+      <figure class="wide">
+        <a href="findings.png"><img src="findings.png" width="1460" height="760" alt="A knowledge table in Plicea with findings on litter in Deventer, grouped by kind of litter, each with a period, how it is known and its source." loading="lazy" /></a>
+        <figcaption>Findings with their source and how they are known, in the example project Litter in Deventer.</figcaption>
+      </figure>
+      <p>The next table holds the possible causes, and each cause points at the finding it rests on. An empty cell would be a claim without support, and anyone can see it. One of the causes is honestly labelled <em>our own idea</em>. In a fluent paragraph, that one would have sounded just as certain as the rest.</p>
+      <figure class="wide">
+        <a href="causes.png"><img src="causes.png" width="1460" height="450" alt="A knowledge table in Plicea with possible causes of litter, who says so, and in the last column a link to the finding each cause rests on." loading="lazy" /></a>
+        <figcaption>Every cause names who says so and links to what it rests on.</figcaption>
+      </figure>
+      <p>A structure does not make a claim true. It makes the claim checkable, by a colleague, an opponent, or an agent that is told to look for the empty cells.</p>
+      <aside class="article-adp" aria-label="ADP angle">
+        <p class="article-adp-label">ADP angle</p>
+        <p>A line of reasoning is made of parts and relations: a finding, a cause, a measure, and what each of them rests on. Store it as parts and relations, and the text can be written from it at any time. The other way round, it has to be guessed.</p>
+      </aside>
+
+      <p class="article-eyebrow">The third problem</p>
+      <h2 id="when-somebody-asks-for-proof">When somebody asks for proof</h2>
+      <p>Sooner or later somebody asks: what did you know, when did you know it, and what did you base this on? A member of parliament, a journalist, a court, an inquiry. At that moment, a folder with <em>memo_final_v3_comments_def.docx</em> is not an answer.</p>
+      <ul class="article-cases">
+        <li class="article-case"><span class="article-domain">A memo that did not travel</span><div><p>In March 2017 a lawyer at the Dutch tax administration advised its leadership to compensate parents whose childcare benefits had been stopped unlawfully. The advice was not followed. It was not handed to the committee that investigated the affair, not mentioned in letters to parliament, and at first not sent to the parliamentary inquiry either. Outside investigators had to be hired to find out what had happened to one document.</p><p class="article-sources"><a href="https://www.tweedekamer.nl/debat_en_vergadering/uitgelicht/onderzoek-memo-toeslagen-memo-palmen">Dutch House of Representatives, 2021</a></p></div></li>
+        <li class="article-case"><span class="article-domain">A court that wants to look inside</span><div><p>Also in 2017, the highest Dutch administrative court ruled on nitrogen permits that relied on calculation software. Where outsiders cannot check such a decision, the software is a black box to them. The government therefore had to publish the choices, data and assumptions behind it: completely, in time and of its own accord, so that others can assess and dispute them.</p><p class="article-sources"><a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RVS:2017:1259">Council of State, ECLI:NL:RVS:2017:1259, 14.3 and 14.4</a></p></div></li>
+        <li class="article-case"><span class="article-domain">A handbook that asks for it</span><div><p>The British government's guide to sound analysis asks for a log of assumptions, assessed for risk and signed off, and for a robust version control process, so that every change to an analysis is checked. It also notes that AI models are usually black boxes.</p><p class="article-sources"><a href="https://www.gov.uk/guidance/the-aqua-book">The AQuA Book</a></p></div></li>
+      </ul>
+      <p>Separate documents cannot meet that standard. Each is a silo with its own copy of the facts. A figure is corrected in one and lives on in four others. An answer from a chat is worse off: the same question gives another text tomorrow, and the conversation sits in one person's account.</p>
+      <p>Software developers met this problem decades ago and solved it with version control: one shared history, in which every change has an author, a moment and a reason. Policy deserves the same. In Plicea, a project is a git repository, and everything in it, tables, maps and diagrams alike, shares that one history.</p>
+      <figure class="wide">
+        <a href="history.png"><img src="history.png" width="1360" height="800" alt="Plicea with the findings on litter above, and below it the Git window with six commits by four people; the selected one reads: Correct the reports of 2025: 2,547, not 2,457." loading="lazy" /></a>
+        <figcaption>One history for the whole investigation. A figure was corrected on 17 December, and the history says by whom and why. The team, its mistake and its history are made up for this article.</figcaption>
+      </figure>
+      <p>No tool can force anybody to be open, and a history proves who changed what and when, not that it was right. But when the whole investigation lives in one shared history, a finding is much harder to lose, and a correction is no longer something to be embarrassed about. It is the proof that somebody was paying attention.</p>
+      <aside class="article-adp" aria-label="ADP angle">
+        <p class="article-adp-label">ADP angle</p>
+        <p>Knowledge scattered over documents and data silos loses its structure first and its credibility next. Keep the facts, the reasoning and the decisions in one hierarchy, under one history, in files that you can take elsewhere.</p>
+      </aside>
+
+      <p class="article-eyebrow">What to use instead</p>
+      <h2 id="which-tools-for-which-question">Which tools for which question</h2>
+      <p>There is no single diagram for policy, just as there is no single instrument for an orchestra. Generic tools promise to do everything, and leave the structure to you. A specialized tool knows what a loop, a deadline or a dependency is. The strength is in the combination: each tool shows one side of the question, and an item in one can lead to an item in another.</p>
+      <table class="article-table">
+        <thead><tr><th>The question</th><th>Tools to combine</th><th>What you get to see</th></tr></thead>
+        <tbody>
+          <tr><td>Why does this problem keep coming back?</td><td><a href="https://akmeon.net/tools/systems/causal-loop-diagram/">Causal loop diagram</a>, <a href="https://akmeon.net/tools/generic/timeline/">timeline</a>, <a href="https://akmeon.net/tools/etalii/knowledge/">knowledge table</a></td><td>The loops that feed the problem, what happened when, and the findings to hold each arrow against.</td></tr>
+          <tr><td>What happens if a service, a grant or a supplier falls away?</td><td><a href="https://akmeon.net/tools/adp/cascading-dependency-graph/">Cascading dependency graph</a>, <a href="https://akmeon.net/tools/adp/map-view/">map</a></td><td>What fails with it, and in which neighbourhoods.</td></tr>
+          <tr><td>Where should we act first?</td><td><a href="https://akmeon.net/tools/adp/map-view/">Map</a>, <a href="https://akmeon.net/tools/etalii/knowledge/">knowledge table</a></td><td>Measures set against places instead of averages.</td></tr>
+          <tr><td>Which option deserves the money?</td><td><a href="https://akmeon.net/tools/etalii/knowledge/">Knowledge table</a>, <a href="https://akmeon.net/tools/adp/notebook/">notebook</a>, <a href="https://akmeon.net/tools/adp/reporting-rdl/">report</a></td><td>Every return with its study, a calculation anyone can run again with other assumptions, and one page for the decision.</td></tr>
+          <tr><td>What do the people involved want, and where do they collide?</td><td><a href="https://akmeon.net/tools/freeplane/mindmap/">Mind map</a>, <a href="https://akmeon.net/tools/adp/scribbles/">Scribbles</a>, <a href="https://akmeon.net/tools/etalii/knowledge/">knowledge table</a></td><td>The meanings people give to one word, sketched together, then kept by name and by interest.</td></tr>
+          <tr><td>Does the law or the programme still do what it was meant to do?</td><td><a href="https://akmeon.net/tools/etalii/hierarchical-requirement/">Hierarchical requirements</a>, <a href="https://akmeon.net/tools/etalii/knowledge/">decision log</a></td><td>From each goal down to what was asked for, with its state, and the decision behind it.</td></tr>
+          <tr><td>What has to be in place before this can start?</td><td><a href="https://akmeon.net/tools/generic/dependencies/">Dependency graph</a>, <a href="https://akmeon.net/tools/generic/timeline/">timeline</a></td><td>The order of the steps, and the dates they have to meet.</td></tr>
+          <tr><td>Which technology should we prepare for?</td><td><a href="https://akmeon.net/tools/wardley/map/">Wardley map</a>, <a href="https://akmeon.net/tools/systems/causal-loop-diagram/">causal loop diagram</a></td><td>What is still being invented, what can simply be bought, and what adoption sets in motion.</td></tr>
+        </tbody>
+      </table>
+      <h3>Four views of one bag of rubbish</h3>
+      <p>Take the litter. The usual reflex is: more bins. A <strong>mind map</strong> already shows that people mean three different things by litter: what lies in the centre, what stands beside the containers and what washes up on the river bank. A <strong>timeline</strong> puts the measures beside the results: after the deposit on cans came fewer cans in the litter, and after a larger free allowance for household waste came more waste beside the containers.</p>
+      <figure class="wide">
+        <a href="timeline.png"><img src="timeline.png" width="1360" height="800" alt="A timeline in Plicea from 2012 to 2030 with measures against litter in Deventer and what was measured after them." loading="lazy" /></a>
+        <figcaption>What was done, and what was seen afterwards. Afterwards is not the same as because of, and a timeline is where that discussion starts.</figcaption>
+      </figure>
+      <p>A <strong>map</strong> shows where the bins, the containers and the snack bars are, and which snack bars have no mapped bin within 200 metres.</p>
+      <figure class="wide">
+        <a href="map.png"><img src="map.png" width="1360" height="800" alt="A map of the centre of Deventer in Plicea with bins, containers and snack bars as coloured points, and a layer of snack bars with no bin within 200 metres." loading="lazy" /></a>
+        <figcaption>Bins, containers and snack bars in the centre of Deventer. Map data © OpenStreetMap contributors.</figcaption>
+      </figure>
+      <p>And a <strong>cascading dependency graph</strong> lets you break things on purpose. Here, the container is not emptied in time, there is no van to borrow and people have other worries on their mind. The bins are there, and so is the deposit on cans. The street still fails.</p>
+      <figure class="wide">
+        <a href="cascade.png"><img src="cascade.png" width="1360" height="800" alt="A cascading dependency graph in Plicea: three failed elements on the left turn the bag in the container, a clean street and a clean river bank red, while a bin nearby, the deposit on cans and the cup in the bin stay green." loading="lazy" /></a>
+        <figcaption>More bins would not have saved this street. The graph is reasoning, not a measurement: it shows what to test.</figcaption>
+      </figure>
+      <p>No single view gives the answer. Together they turn <em>more bins</em> into better questions. That is what a policy maker needs before the first page is written.</p>
+      <h3>And the decision itself</h3>
+      <p>Decisions, open questions and insights belong in the same place as what they are based on. In a <strong>decision log</strong> each entry has an owner, a date and a status, and leads to the map, the loop or the requirement it is about.</p>
+      <figure class="wide">
+        <a href="decisions.png"><img src="decisions.png" width="1360" height="800" alt="A decision log in Plicea: questions, decisions and insights with their status, owner, date and the item each is about." loading="lazy" /></a>
+        <figcaption>A decision log in which every entry leads to what it is about, in the example project Smart Charging Strategy.</figcaption>
+      </figure>
+
+      <p class="article-eyebrow">To be fair</p>
+      <h2 id="where-text-and-agents-do-belong">Where text and agents do belong</h2>
+      <p>Text is not the enemy. A law is text, and so are a motion and a good explanation. Diagrams have their own ways to mislead: a drawing that shows everything explains nothing, and a tidy arrow can suggest a certainty that nobody has. A visual has to earn its place by answering a question.</p>
+      <p>Agents are not the enemy either. They read faster than anyone, never tire of looking for gaps and are good at a first version. The question is where they put their work. An agent that answers with another page adds to the pile. An agent that adds a row with a source, or an arrow you can dispute, adds to the shared understanding. In Plicea people and agents work in the same tools. Each change an agent makes is a step you can see and undo, and people stay the ones who judge.</p>
+      <aside class="article-adp" aria-label="ADP angle">
+        <p class="article-adp-label">ADP angle</p>
+        <p>People are better at interpreting what they see. Agents and software work best with text and data. Combine those two worlds so that both benefit, and leave the judgement with people.</p>
+      </aside>
+
+      <p class="article-eyebrow">The point</p>
+      <h2 id="a-need-for-new-perspectives">A need for new perspectives</h2>
+      <p>Housing, climate, care, migration, energy: the questions on a policy maker's desk are tangled, and every group involved sees another part of the knot. The answer to that is not a faster stream of paragraphs. It is a richer set of ways to look.</p>
+      <p>The need is recognised. The British Government Office for Science gives its civil servants a toolkit for systems thinking, with rich pictures, context diagrams and causal loop diagrams, because the challenges governments face are complex. What is missing is a place where such views are more than pictures in an appendix: where they stay alive, stay connected, can be worked on together and can be accounted for.</p>
+      <p class="article-sources"><a href="https://www.gov.uk/government/publications/systems-thinking-for-civil-servants/toolkit">Government Office for Science, 2023</a></p>
+      <p>So before the next policy paper is written, or generated, ask for something else first. Ask to see the loop. Ask what falls over when this piece fails. Ask what each claim rests on, and who changed it last. If the tools on the desk cannot show it, the problem is not the question. It is time for a different perspective.</p>
+      <div class="cards">
+        <a href="../../../login/">Try it yourself<span>Open the online version of Plicea, and make a project from the example Litter in Deventer or Smart Charging Strategy.</span></a>
+        <a href="https://akmeon.net/docs/research/structuring-insight/">When thinking outgrows the tool<span>What people in eleven fields run into when their tools cannot hold the shape of their thinking, at akmeon.net.</span></a>
+        <a href="https://etalii.net/adp/principles/">The thinking behind ADP<span>Specialization, structure and simplicity: the principles Plicea is built on.</span></a>
+      </div>
+      <p class="article-method">About this article: the sources were consulted on 27 December 2026. For Larkin and Simon the abstract and excerpts were read, not the full paper; for Peters and Chin-Yee the abstract. The studies of language models tested the models of early 2025, and newer models may do better or worse. The screenshots come from Plicea's example projects. The figures on litter are explained, with their sources, in the project Litter in Deventer itself.</p>
+    </main>
+    <footer>Plicea is part of ADP, A Different Perspective. <a href="https://etalii.net/adp/">About ADP</a></footer>
+  </body>
+</html>

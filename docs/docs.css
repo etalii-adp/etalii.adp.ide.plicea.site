@@ -234,3 +234,132 @@ details.faq summary:hover h3 {
 .faq-answer > :first-child {
   margin-top: 0;
 }
+/* an article: the house style of the articles at akmeon.net (its src/styles/article.css) on Plicea's colours. Pictures
+   are wider than the text where the window has the room, as they show a whole window of Plicea */
+.article h2 {
+  font-size: 1.45rem;
+  line-height: 1.3;
+  scroll-margin-top: 1rem;
+}
+.article-date {
+  color: var(--muted);
+  font-size: 0.9em;
+  margin: -1.4rem 0 2rem;
+}
+.article-eyebrow,
+.article-summary-label,
+.article-domain,
+.article-adp-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-eyebrow {
+  margin: 3.2rem 0 0;
+}
+.article-eyebrow + h2 {
+  margin-top: 0.2rem;
+}
+.article-summary {
+  margin: 1.8rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.article-summary p,
+.article-summary ol {
+  margin: 0;
+}
+.article-summary ol {
+  margin-top: 0.5rem;
+  padding-left: 1.4rem;
+}
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.2rem 1.2rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.article-cases {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.article-case {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+}
+.article-case p {
+  margin: 0;
+}
+.article-case p + p {
+  margin-top: 0.25rem;
+}
+.article-domain {
+  padding-top: 0.2rem;
+}
+.article-sources,
+.article-method {
+  font-size: 0.88em;
+  color: var(--muted);
+}
+.article-sources {
+  margin-top: -0.5rem;
+}
+/* dark green in both themes, so its colours do not follow the theme */
+.article-adp {
+  margin: 1.8rem 0;
+  padding: 0.875rem 1.125rem;
+  border-radius: 8px;
+  background: #123a1b;
+  color: #e6e9ec;
+}
+.article-adp p {
+  margin: 0;
+}
+.article-adp .article-adp-label {
+  color: #6ee76e;
+  margin-bottom: 0.25rem;
+}
+.article-method {
+  margin-top: 3rem;
+}
+@media (min-width: 70rem) {
+  .article figure.wide {
+    margin-inline: -9rem;
+  }
+  .article figure.wide figcaption {
+    margin-inline: 9rem;
+  }
+}
+@media (max-width: 40rem) {
+  .article-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* a table of three columns of sentences is read as one block to a question */
+  .article-table thead {
+    display: none;
+  }
+  .article-table,
+  .article-table tbody,
+  .article-table tr,
+  .article-table td {
+    display: block;
+  }
+  .article-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .article-table td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .article-table td:first-child {
+    font-weight: 600;
+  }
+}
