@@ -46,7 +46,7 @@
       <p>Here is a street with electric cars, as a memo would put it:</p>
       <blockquote><p>The growing number of electric cars raises the evening peak and leads to congestion on the grid. Reinforcement takes time, so waiting times for a connection increase. Smart charging can reduce the peak.</p></blockquote>
       <p>Every sentence is true. Now the same street as a causal loop diagram:</p>
-      <figure class="wide">
+      <figure>
         <a href="loops.png"><img src="loops.png" width="1360" height="800" alt="A causal loop diagram in Plicea: electric cars, the evening peak, congestion, waiting time for a connection, grid reinforcement and smart charging, joined by arrows with a plus or a minus into three balancing loops." loading="lazy" /></a>
         <figcaption>The same subject as a causal loop diagram, in the example project Smart Charging Strategy.</figcaption>
       </figure>
@@ -65,12 +65,12 @@
       <p>It goes wrong in practice too. In 2025 Deloitte agreed to repay part of its fee for a report of 440,000 Australian dollars to the Australian government, about automated penalties in the welfare system. The report cited academic work that does not exist and quoted a judgment with words the judge never wrote. The revised version disclosed that a language model had been used. It took one attentive university researcher to notice, because on the page an invented source looks exactly like a real one.</p>
       <p class="article-sources"><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think">Anthropic, 2025</a> · <a href="https://www.yahoo.com/news/articles/deloitte-partially-refund-australian-government-070855665.html">Associated Press, 2025</a></p>
       <p>A better prompt does not solve this. Prose lets a claim stand without support, and no prompt can guarantee that the support is there. A structure can at least make its absence visible. Below, the findings on litter in a Dutch city are rows, not sentences. Each one says when it was found, where it comes from and, above all, <strong>how we know</strong>: measured, counted by volunteers, or from people who call.</p>
-      <figure class="wide">
+      <figure>
         <a href="findings.png"><img src="findings.png" width="1460" height="760" alt="A knowledge table in Plicea with findings on litter in Deventer, grouped by kind of litter, each with a period, how it is known and its source." loading="lazy" /></a>
         <figcaption>Findings with their source and how they are known, in the example project Litter in Deventer.</figcaption>
       </figure>
       <p>The next table holds the possible causes, and each cause points at the finding it rests on. An empty cell would be a claim without support, and anyone can see it. One of the causes is honestly labelled <em>our own idea</em>. In a fluent paragraph, that one would have sounded just as certain as the rest.</p>
-      <figure class="wide">
+      <figure>
         <a href="causes.png"><img src="causes.png" width="1460" height="450" alt="A knowledge table in Plicea with possible causes of litter, who says so, and in the last column a link to the finding each cause rests on." loading="lazy" /></a>
         <figcaption>Every cause names who says so and links to what it rests on.</figcaption>
       </figure>
@@ -90,7 +90,7 @@
       </ul>
       <p>Separate documents cannot meet that standard. Each is a silo with its own copy of the facts. A figure is corrected in one and lives on in four others. An answer from a chat is worse off: the same question gives another text tomorrow, and the conversation sits in one person's account.</p>
       <p>Software developers met this problem decades ago and solved it with version control: one shared history, in which every change has an author, a moment and a reason. Policy deserves the same. In Plicea, a project is a git repository, and everything in it, tables, maps and diagrams alike, shares that one history.</p>
-      <figure class="wide">
+      <figure>
         <a href="history.png"><img src="history.png" width="1360" height="800" alt="Plicea with the findings on litter above, and below it the Git window with six commits by four people; the selected one reads: Correct the reports of 2025: 2,547, not 2,457." loading="lazy" /></a>
         <figcaption>One history for the whole investigation. A figure was corrected on 17 December, and the history says by whom and why. The team, its mistake and its history are made up for this article.</figcaption>
       </figure>
@@ -118,24 +118,24 @@
       </table>
       <h3>Four views of one bag of rubbish</h3>
       <p>Take the litter. The usual reflex is: more bins. A <strong>mind map</strong> already shows that people mean three different things by litter: what lies in the centre, what stands beside the containers and what washes up on the river bank. A <strong>timeline</strong> puts the measures beside the results: after the deposit on cans came fewer cans in the litter, and after a larger free allowance for household waste came more waste beside the containers.</p>
-      <figure class="wide">
+      <figure>
         <a href="timeline.png"><img src="timeline.png" width="1360" height="800" alt="A timeline in Plicea from 2012 to 2030 with measures against litter in Deventer and what was measured after them." loading="lazy" /></a>
         <figcaption>What was done, and what was seen afterwards. Afterwards is not the same as because of, and a timeline is where that discussion starts.</figcaption>
       </figure>
       <p>A <strong>map</strong> shows where the bins, the containers and the snack bars are, and which snack bars have no mapped bin within 200 metres.</p>
-      <figure class="wide">
+      <figure>
         <a href="map.png"><img src="map.png" width="1360" height="800" alt="A map of the centre of Deventer in Plicea with bins, containers and snack bars as coloured points, and a layer of snack bars with no bin within 200 metres." loading="lazy" /></a>
         <figcaption>Bins, containers and snack bars in the centre of Deventer. Map data © OpenStreetMap contributors.</figcaption>
       </figure>
       <p>And a <strong>cascading dependency graph</strong> lets you break things on purpose. Here, the container is not emptied in time, there is no van to borrow and people have other worries on their mind. The bins are there, and so is the deposit on cans. The street still fails.</p>
-      <figure class="wide">
+      <figure>
         <a href="cascade.png"><img src="cascade.png" width="1360" height="800" alt="A cascading dependency graph in Plicea: three failed elements on the left turn the bag in the container, a clean street and a clean river bank red, while a bin nearby, the deposit on cans and the cup in the bin stay green." loading="lazy" /></a>
         <figcaption>More bins would not have saved this street. The graph is reasoning, not a measurement: it shows what to test.</figcaption>
       </figure>
       <p>No single view gives the answer. Together they turn <em>more bins</em> into better questions. That is what a policy maker needs before the first page is written.</p>
       <h3>And the decision itself</h3>
       <p>Decisions, open questions and insights belong in the same place as what they are based on. In a <strong>decision log</strong> each entry has an owner, a date and a status, and leads to the map, the loop or the requirement it is about.</p>
-      <figure class="wide">
+      <figure>
         <a href="decisions.png"><img src="decisions.png" width="1360" height="800" alt="A decision log in Plicea: questions, decisions and insights with their status, owner, date and the item each is about." loading="lazy" /></a>
         <figcaption>A decision log in which every entry leads to what it is about, in the example project Smart Charging Strategy.</figcaption>
       </figure>
